@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_daftar_movie/models/movie.dart';
+import 'package:flutter_daftar_movie/screens/detail_screen.dart';
 import 'package:flutter_daftar_movie/services/api_services.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -18,6 +19,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void initState() {
+    // TODO: implement initState
     super.initState();
     _loadMovies();
   }
@@ -67,7 +69,6 @@ class _HomeScreenState extends State<HomeScreen> {
             style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
         ),
-
         SizedBox(
           height: 200,
           child: ListView.builder(
@@ -77,22 +78,33 @@ class _HomeScreenState extends State<HomeScreen> {
               final Movie movie = movies[index];
               return Padding(
                 padding: const EdgeInsets.all(8.0),
-                child: Column(
-                  children: [
-                    Image.network(
-                      'https://image.tmdb.org/t/p/w500${movie.posterPath}',
-                      height: 150,
-                      width: 100,
-                      fit: BoxFit.cover,
-                    ),
-                    const SizedBox(height: 5),
-                    Text(
-                      movie.title.length > 14
-                          ? '${movie.title.substring(0, 10)}...'
-                          : movie.title,
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                  ],
+                child: GestureDetector(
+                  onTap: () {
+                    // Handle movie tap, e.g., navigate to details page
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => DetailScreen(movie: movie),
+                      ),
+                    );
+                  },
+                  child: Column(
+                    children: [
+                      Image.network(
+                        'https://image.tmdb.org/t/p/w500${movie.posterPath}',
+                        height: 150,
+                        width: 100,
+                        fit: BoxFit.cover,
+                      ),
+                      const SizedBox(height: 5),
+                      Text(
+                        movie.title.length > 14
+                            ? '${movie.title.substring(0, 10)}...'
+                            : movie.title,
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ],
+                  ),
                 ),
               );
             },
